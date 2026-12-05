@@ -10,6 +10,13 @@ section heading format strict: `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Fixed
+- Daemon: re-apply on every VT switch, not only when the target temperature
+  changes. A compositor taking DRM master can reset the gamma LUT, so after a
+  boot-time apply that COSMIC then reset, switching to the monitor or warm TTY
+  (by hand or via the applet's Auto / Night) was a silent no-op whenever the
+  target matched the last-applied value.
+
 ## [2.1.0] - 2026-07-27
 
 ### Added
