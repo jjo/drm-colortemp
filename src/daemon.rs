@@ -198,6 +198,13 @@ pub fn run(config_path: &str) -> Result<(), DaemonError> {
             // VT switch is the canonical recovery point (compositor may have
             // released master). Clear backoff so the next attempt fires now.
             last_failure = None;
+            // Whoever owned the display meanwhile (e.g. a compositor taking
+            // DRM master) may have reset the gamma LUT, so the last value we
+            // set is no longer known to be on screen. Without this, switching
+            // to a TTY whose target equals the last-applied temperature is a
+            // silent no-op (e.g. Auto at night after a boot-time apply that
+            // COSMIC then reset).
+            last_applied_temp = None;
         }
 
         let backoff_ok = last_failure
